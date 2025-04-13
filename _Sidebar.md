@@ -7,4 +7,4 @@
     - [Plugin architecture](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Plugin-architecture)
     - [Subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Subprocessors)
     - [Boid lifetime](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Boid-lifetime)
-* [About us](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/About-MegaPunk)
+* [About us](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/About-MegaPunk-Games)
