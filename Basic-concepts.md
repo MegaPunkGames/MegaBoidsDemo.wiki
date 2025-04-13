@@ -20,4 +20,4 @@ We will go into more details on how to configure a boid in the next section, [An
 ***
 
 # References
-<a name="Ref1">1. Boids</a>, [Wikipedia](https://en.wikipedia.org/wiki/Boids)
+<a name="Ref1">1.</a> Wikipedia, Boids, April 13th, 2025, https://en.wikipedia.org/wiki/Boids
