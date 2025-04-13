@@ -1,4 +1,4 @@
-First developed by Craig Reynolds in 1986, boids<sub>[1](#Ref1)</sub> (short for bird-oids) are a common algorithm in video game NPC AI. They typically used to simulate groups of animals, oftentimes school of fish or flock of birds. However, the core principles of the boids algorithm work well for any type of cohesive group movement when tuned right.
+First developed by Craig Reynolds in 1986, boids[^1] (short for bird-oids) are a common algorithm in video game NPC AI. They typically used to simulate groups of animals, oftentimes school of fish or flock of birds. However, the core principles of the boids algorithm work well for any type of cohesive group movement when tuned right.
 
 The basic elements of boid movement is composed of three parts: alignment, cohesion and separation. In our implementation, the three elements add up and result in a vector force that takes care of steering (left-right & up-down) based on the boid configuration. To give purpose to the boid entities, we also compute a driving force which handles "forward" movement as well as an avoidance force to navigate around environment obstacles. Steering, avoidance and driving forces are then aggregated in a cohesive manner within a movement model that updates the location, orientation and velocity of the entity.
 
@@ -17,4 +17,4 @@ We will go into more details on how to configure a boid in the next section, [An
 - [Groups and spawners](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners)
 
 # References
-<a name="Ref1">1. Boids</a>, [Wikipedia](https://en.wikipedia.org/wiki/Boids)
+[^1] Boids, [Wikipedia](https://en.wikipedia.org/wiki/Boids)
