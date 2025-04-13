@@ -1,6 +1,8 @@
 * [Home](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki)
 * [Documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Documentation)
   - [Basic concepts](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Basic-concepts)
+    - [Anatomy of a boid](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid)
+    - [Groups and spawners](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners)
   - [Technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference)
     - [Plugin architecture](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Plugin-architecture)
 * [About us](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/About-MegaPunk)
