@@ -5,4 +5,6 @@
     - [Groups and spawners](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners)
   - [Technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference)
     - [Plugin architecture](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Plugin-architecture)
+    - [Subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Subprocessors)
+    - [Boid lifetime](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Boid-lifetime)
 * [About us](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/About-MegaPunk)
