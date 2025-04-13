@@ -15,7 +15,7 @@ In MegaBoids, the core configuration of your entities takes place in a [Data Ass
 | Avoidance distance factor | Distance factor at which a boid will see the obstacles around him and start avoiding them. If this value is larger than 'View distance', the latter will be used. |
 | Movement config | Movement model to use for the boid. More details [below](#MovementModel). |
 | Driving subrocessors | Basic driving subprocessors. These subprocessors define the "rest" movement of the boid, independent of its neighbors and the environment. |
-| Extra traits | Extra traits to assign to the boids when spawning it. These are regular [Mass Entity Traits](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine), typically used in a Mass Spawner. You can use these to inject other custom behaviors in the regular Mass Entity way. More details in the [Technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-documentation) |
+| Extra traits | Extra traits to assign to the boids when spawning it. These are regular [Mass Entity Traits](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine), typically used in a Mass Spawner. You can use these to inject other custom behaviors in the regular Mass Entity way. More details in the [Technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) |
 
 ## Moving boids
 
