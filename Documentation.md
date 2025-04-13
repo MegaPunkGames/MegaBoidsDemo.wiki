@@ -1,1 +1,3 @@
-Plugin documentation
+# Plugin documentation
+
+Coming soon!
