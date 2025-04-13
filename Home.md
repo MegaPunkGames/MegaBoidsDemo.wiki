@@ -11,7 +11,7 @@ MegaBoids in a Mass Entity plugin to create groups of ambient NPCs with rich beh
 * HISM based rendering with support for shader animation using per instance custom parameters
 * Inject your own custom force sources and movement models to get the exact behavior you are aiming for (C++ only, there is no support for blueprint in Mass Entity at the moment)
 * Compatible with the usual Mass Entity traits to extend the entity behaviors
-
+* All features supported in Unreal 5.1+ (yes, we will backport new features!)
 
 ***
 
