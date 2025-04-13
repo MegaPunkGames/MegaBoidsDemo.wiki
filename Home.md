@@ -9,8 +9,8 @@ MegaBoids in a Mass Entity plugin to create groups of ambient NPCs with rich beh
 * Obstacle avoidance
 * Supports mixed boid configurations and visual representation within a single group
 * HISM based rendering with support for shader animation using per instance custom parameters
-* Inject your own custom force sources and movement models to get the exact behavior you are aiming for (C++ only, there is no support for blueprint in MassEntity at the moment)
-* Compatible with the usual MassEntity traits to extend the entity behaviors
+* Inject your own custom force sources and movement models to get the exact behavior you are aiming for (C++ only, there is no support for blueprint in Mass Entity at the moment)
+* Compatible with the usual Mass Entity traits to extend the entity behaviors
 
 
 ***
