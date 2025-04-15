@@ -4,13 +4,11 @@ The basic elements of boid movement is composed of three parts: alignment, cohes
 
 We will go into more details on how to configure a boid in the next section, [Anatomy of a boid](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid). For implementation details and to learn how to extend the plugin for your own needs, head to the [Technical details](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-details).
 
-<code>
 ************************
 *
-* Screen shot of a group with forces debug rendering
+* $\color{red}{Screenshot}$ of a group with forces debug rendering
 *
 ************************
-</code>
 
 # Contents
 - [Anatomy of a boid](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid)
