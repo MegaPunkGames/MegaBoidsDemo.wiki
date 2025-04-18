@@ -43,6 +43,9 @@ Often, they are part steering and part forward motion. For instance, if you want
 We go in greater detail on how driving forces work in the [next page](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-subprocessors) as well as how to code your own driving subprocessors in the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
 
 ## The Movement Model
+Once we gathered all the forces that apply to a boid, we need to use those forces to update our transform and our velocity. Because different boids will move in different ways, the steering, avoidance and driving forces apply differently for various configurations. For instance a gliding bird moves very differently from a walking soldier. The movement model takes care of this. It's role is to translate the three types of forces into movement.
+
+MegaBoids provides a large set of different movement models but also allows you to code your own. See the [movement models](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Movement-Model) page for details, as well as the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) for programmers.
 
 # Representation
 
