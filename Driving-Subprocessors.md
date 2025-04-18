@@ -6,7 +6,7 @@ Driving subprocessors are aptly named since they are meant to provide driving fo
 ## "Idle" Driving Forces
 On the boid [config data asset](#ConfigDataAsset), you will find a list of driving subprocessors. These define the idle, or default, forces to apply to your boid. You will want to avoid subprocessors that require environment data, like a spline to follow or a constant force in a trigger box. Those would belong [in the spawner](#environment-specific-forces). But most entities in a group have some form of basic movement. Butterflies flap their wings, bunnies jump at irregular interval, etc. Be creative!
 
-### Environment Specific Forces
+## Specialized Driving Forces
 Once you have defined an acceptable basic movement for your entities, you might also need to give them environmental context. Doing so requires references to actors or components in your level. Therefore, it needs to be setup in the level too and the proper location turns out to be the MegaBoids spawner actor.
 
 ************************
