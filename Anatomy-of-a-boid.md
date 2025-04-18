@@ -50,7 +50,7 @@ MegaBoids provides a large set of different movement models but also allows you 
 # Representation
 Games wouldn't be much without graphics. The same applies to your finely tuned work of art. You spent hours creating these amazing boids but what good is it if they are not rendered? There are multiple ways to go about presenting your entities on screen and MegaBoids provides an implementation based on HISM ([hierarchical instanced static meshes](https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine#hierarchicalinstancedstaticmesh)). HISMs provide instanced rendering of static meshes with LOD support, giving you low GPU usage so you can have as many entities on screen as possible. Since all boids share the same static mesh, it could look artificial and repetitive. You can change the look of each instance and add variety however, using [per-instance custom data](#per-instance-custom-data) in your shader.
 
-To configure your boid representation, use the 'Representation infos' field in the config asset. You have access to the following properties:
+To configure your boid representation, use the 'Representation infos' field in the config asset. The MegaBoids system supports having different representations for a single boid configuration. Each representation has an associated proportion, or weight, to control the relative proportion of each one spawning. On top of that, each representation can have up to 4 meshes to do a simple composition. Although it is available and sometimes useful, it is much better to use a single merged mesh to improve performance. Nevertheless, each representation mesh has the following properties:
 
 ************************
 *
@@ -60,20 +60,32 @@ To configure your boid representation, use the 'Representation infos' field in t
 
 | Parameter | Description |
 | :-------- | :---------- |
-| Mesh | Static mesh used by your boid. |
-| Material overrides | Override for the materials of 'Mesh'. Same as the override in the Static Mesh Component. |
+| Mesh | Static mesh used to render your boid. |
+| Material overrides | Override for the materials of 'Mesh'. Same as the override in the Static Mesh Component. Order is important if 'Mesh' uses multiple materials. |
 | Material custom data type | Struct type of your per-instance custom data. See [below](#per-instance-custom-data) for details. |
 | Constant material update | Does your per-instance custom data need to be updated at every frame? This is mostly used for [animation](#animation). |
 | Cast shadows | Does the boid cast shadows? |
-| Use transform offset | Do you want to offset the 'Mesh' from it's pivot? This exposes a transform that will be applied to your boid representation. |
-| Trasnform offset | If 'Use transform offset' is enabled, apply this transform to your boids representation. |
+| Use transform offset | Do you want to offset the 'Mesh' from it's pivot? This exposes a transform that will be applied to your boid representation. Note that this implies extra computations and it is therefore recommended that you move your mesh pivot instead. |
+| Transform offset | If 'Use transform offset' is enabled, apply this transform to your boids representation. |
 
-Better to use single mesh.
-
-The plugin also offers the possibility of having different representations for a single boid configuration.
-MegaBoids also offers mix-and-matching different boid configurations within the spawnre.
+MegaBoids also offers mix-and-matching different boid configurations within the spawner. You can learn more on this feature in the [Groups and spawners](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners) page.
 
 ## Per-instance custom data
-Change color, vertex animation, etc.
+Within a representation mesh settings, one particular field is very useful for a plethora of features and adding variety. As mentioned in the previous section, you can specify what struct to hold your per-instance custom data. This is a [feature of instanced static meshes](https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine#customdata) is used to add variety to your instances. Common use-cases include adding variations like changing color or size but more advanced scenarios can also be achieved, like vertex and shader animation.
+
+Per-instance custom data takes the form of an array of 32-bit floats that is passed to the shader. We will not go into details on how to use custom data but MegaBoids will attach the provided struct to each entity. This data will get sent to the GPU on your behalf but, because it requires work to push the updated custom data to the GPU, it is not updated automatically. If you require updating it every frame, you can use the 'Constant material update' flag and MegaBoids will do the heavy lifting for you.
+
+Initializing your custom data should be done in an [initializer](#Initialization).
 
 ## Animation
+> [!IMPORTANT]
+> Requires C++
+
+
+
+By doing so, you can have access to this custom data from within your driving or movement subprocessors, or any other [MassEntity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) to update it. 
+
+#Initialization
+
+
+Updating the custom data for animation will require programming C++. Unfortunately, MassEntity is currently **not compatible** with [Unreal Blueprints](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine) and it seems unlikely it ever will given some core design choices from Epic when developing MassEntity.
