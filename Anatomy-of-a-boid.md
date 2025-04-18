@@ -38,7 +38,7 @@ Finally, since the steering forces will only point in a direction to steer the b
 
 Because driving forces come from different sources, you can define them in two different places: in the data asset and in the [spawner](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners). Those in the data asset are considered the "idle" or default movement and are independent of environment. Those in the spawner are meant to give environment or scenario specific forces, they are considered as specialized movement forces.
 
-Often, they are part steering and part forward motion. For instance, if you want to move towards a specific location, you also need to $\color{red}}{steer}$ on top of adding a forward motion. At other times, you are simply pushed like in the case of a water current, or gravity, pushing you.
+Often, they are part steering and part forward motion. For instance, if you want to move towards a specific location, you also need to $\color{red}{steer}$ on top of adding a forward motion. At other times, you are simply pushed like in the case of a water current, or gravity, pushing you.
 
 We go in greater detail on how driving forces work in the [next page](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-subprocessors) as well as how to code your own driving subprocessors in the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
 
