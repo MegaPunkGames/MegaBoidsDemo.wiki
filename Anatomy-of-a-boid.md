@@ -79,15 +79,11 @@ Initializing your custom data should be done in an [initializer](#Initialization
 
 ## Animation
 > [!IMPORTANT]
-> Requires C++<sup>[1](#Ref1)</sup>
-
+> [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
 
 
 By doing so, you can have access to this custom data from within your driving or movement subprocessors, or any other [MassEntity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) to update it. 
 
 #Initialization
 > [!IMPORTANT]
-> Requires C++<sup>[1](#Ref1)</sup>
-
-
-<a name="Ref1">1.</a> MegaBoids is a plugin based on the MassEntity framework. Unfortunately, MassEntity is currently **not compatible** with [Unreal Blueprints](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprints-visual-scripting-in-unreal-engine) and it seems unlikely it ever will given some core design choices from Epic when developing MassEntity. There is currently no way to access MassEntity data in Blueprint. Therefore, operations requiring data access, like initializing or animating, can only be done in C++. This is a good opportunity for you to learn C++. We put a lot of effort into abstracting the concepts of MassEntity in a digestible manner such that developers can focus on what matters to them, making great games! If all else fails, check out our [consulting services](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/About-MegaPunk-Games#consulting-and-help).
+> [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
