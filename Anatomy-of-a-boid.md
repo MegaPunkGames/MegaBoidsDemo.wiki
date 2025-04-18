@@ -25,7 +25,7 @@ In MegaBoids, the core configuration of your entities takes place in a [Data Ass
 | Extra traits | Extra traits to assign to the boids when spawning it. These are regular [Mass Entity Traits](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine), typically used in a Mass Spawner. You can use these to inject other custom behaviors in the regular Mass Entity way. More details in the [Technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) |
 
 # Movement
-Moving boids is all about summing up forces and then interpreting those forces in a coherent way for your use-case. MegaBoids splits up the forces into three categories: steering, avoidance and driving forces.
+Moving boids is all about summing up forces and then interpreting those forces in a coherent way in the [movement model](#Movement-model). MegaBoids splits up the forces into three categories: steering, avoidance and driving forces.
 
 ## Steering
 From the data asset properties [above](#Boid-configuration), you probably figured out that the steering and avoidance forces are taken care of automatically. They are the core of the boids algorithm after all, and you can get many different behaviors by tweaking the properties for cohesion, alignment and separation. For instance, having a short and narrow view angle along with strong cohesion and alignment makes for boids which tend to follow an orderly line. On the other hand, a far, 270 degree view with limited cohesion but strong alignment works better for larger, looser flocks.
@@ -42,7 +42,7 @@ Often, they are part steering and part forward motion. For instance, if you want
 
 We go in greater detail on how driving forces work in the [next page](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-subprocessors) as well as how to code your own driving subprocessors in the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
 
-# The Movement Model
+## The Movement Model
 
 # Representation
 
