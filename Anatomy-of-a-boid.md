@@ -24,12 +24,26 @@ In MegaBoids, the core configuration of your entities takes place in a [Data Ass
 | Driving subrocessors | Basic driving subprocessors. These subprocessors define the "rest" movement of the boid, independent of its neighbors and the environment. |
 | Extra traits | Extra traits to assign to the boids when spawning it. These are regular [Mass Entity Traits](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine), typically used in a Mass Spawner. You can use these to inject other custom behaviors in the regular Mass Entity way. More details in the [Technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) |
 
-## Moving boids
-Moving boids is all about summing up forces and then using those forces in a coherent way for your use-case. MegaBoids splits up the forces into three categories: steering, driving and avoidance forces. From the data asset properties [above](#Boid-configuration), you probably figured out that the steering and avoidance forces are taken care of automatically. They are the core of the boids algorithm after all, and you can get many different behaviors by tweaking the properties for cohesion, alignment and separation. For instance, having a short and narrow view angle along with strong cohesion and alignment makes for boids which tend to follow an orderly line. On the other hand, a far, 270 degree view with limited cohesion but strong alignment works better for larger, looser flocks.
+## Movement components
+Moving boids is all about summing up forces and then interpreting those forces in a coherent way for your use-case. MegaBoids splits up the forces into three categories: steering, avoidance and driving forces.
 
+### Steering
+From the data asset properties [above](#Boid-configuration), you probably figured out that the steering and avoidance forces are taken care of automatically. They are the core of the boids algorithm after all, and you can get many different behaviors by tweaking the properties for cohesion, alignment and separation. For instance, having a short and narrow view angle along with strong cohesion and alignment makes for boids which tend to follow an orderly line. On the other hand, a far, 270 degree view with limited cohesion but strong alignment works better for larger, looser flocks.
 
-### The Movement Model
+### Avoidance
+Boids generally need to be aware of their environment to avoid penetrating it. This is handled by the avoidance properties of the boid configuration. By modifying the 'Avoidance Distance Factor' and 'Avoidance Strength' you can alter how your boid reacts to $\color{red}{obstacles}$. A short view distance and strong avoidance strength will result in entities that turn suddenly near obstacles. Alternatively, a further view distance will smooth out avoidance forces over distance. Obstacles are defined in the [spawners](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners) because they live in the level and therefore need to reside in an actor. There is also avoidance with the spawner bounds so the boids try to remain within the specified region. Note that since we work only with forces within all the calculations, avoidance, just like penetration, is a soft constraint. There is no guarantee there will be no penetration, this is a not a physics collision to keep things performant.
 
-## Representation
+### Driving
+Finally, since the steering forces will only point in a direction to steer the boid, without moving it forward, we have a second component to handle that. Driving forces are not constrained to the YZ plane (left/right/up/down). You can therefore use driving subprocessors to add forces in any direction and their interpretation is left to the [movement model](#Movement-model).
 
-### Animation
+Because driving forces come from different sources, you can define them in two different places: in the data asset and in the [spawner](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners). Those in the data asset are considered the "idle" or default movement and are independent of environment. Those in the spawner are meant to give environment or scenario specific forces, they are considered as specialized movement forces.
+
+Often, they are part steering and part forward motion. For instance, if you want to move towards a specific location, you also need to $\color{red}}{steer}$ on top of adding a forward motion. At other times, you are simply pushed like in the case of a water current, or gravity, pushing you.
+
+We go in greater detail on how driving forces work in the [next page](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-subprocessors) as well as how to code your own driving subprocessors in the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
+
+## The Movement Model
+
+# Representation
+
+## Animation
