@@ -45,8 +45,35 @@ We go in greater detail on how driving forces work in the [next page](https://gi
 ## The Movement Model
 Once we gathered all the forces that apply to a boid, we need to use those forces to update our transform and our velocity. Because different boids will move in different ways, the steering, avoidance and driving forces apply differently for various configurations. For instance a gliding bird moves very differently from a walking soldier. The movement model takes care of this. It's role is to translate the three types of forces into movement.
 
-MegaBoids provides a large set of different movement models but also allows you to code your own. See the [movement models](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Movement-Model) page for details, as well as the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) for programmers.
+MegaBoids provides a large set of different movement models but also allows you to code your own. See the [movement models page](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Movement-Models) for details, as well as the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) to extend the plugin for your project specific needs.
 
 # Representation
+Games wouldn't be much without graphics. The same applies to your finely tuned work of art. You spent hours creating these amazing boids but what good is it if they are not rendered? There are multiple ways to go about presenting your entities on screen and MegaBoids provides an implementation based on HISM ([hierarchical instanced static meshes](https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine#hierarchicalinstancedstaticmesh)). HISMs provide instanced rendering of static meshes with LOD support, giving you low GPU usage so you can have as many entities on screen as possible. Since all boids share the same static mesh, it could look artificial and repetitive. You can change the look of each instance and add variety however, using [per-instance custom data](#per-instance-custom-data) in your shader.
+
+To configure your boid representation, use the 'Representation infos' field in the config asset. You have access to the following properties:
+
+************************
+*
+* $\color{red}{Screenshot}$ of the representation config
+*
+************************
+
+| Parameter | Description |
+| :-------- | :---------- |
+| Mesh | Static mesh used by your boid. |
+| Material overrides | Override for the materials of 'Mesh'. Same as the override in the Static Mesh Component. |
+| Material custom data type | Struct type of your per-instance custom data. See [below](#per-instance-custom-data) for details. |
+| Constant material update | Does your per-instance custom data need to be updated at every frame? This is mostly used for [animation](#animation). |
+| Cast shadows | Does the boid cast shadows? |
+| Use transform offset | Do you want to offset the 'Mesh' from it's pivot? This exposes a transform that will be applied to your boid representation. |
+| Trasnform offset | If 'Use transform offset' is enabled, apply this transform to your boids representation. |
+
+Better to use single mesh.
+
+The plugin also offers the possibility of having different representations for a single boid configuration.
+MegaBoids also offers mix-and-matching different boid configurations within the spawnre.
+
+## Per-instance custom data
+Change color, vertex animation, etc.
 
 ## Animation
