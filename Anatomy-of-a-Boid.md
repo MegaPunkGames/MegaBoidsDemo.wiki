@@ -1,5 +1,5 @@
 # Boid configuration
-In MegaBoids, the core configuration of your entities takes place in a [Data Asset](https://dev.epicgames.com/documentation/en-us/unreal-engine/data-assets-in-unreal-engine), the 'Boid configuration data asset' (See C++ class $\color{red}{[UMegaBoidsBoidConfigDataAsset]}$). As expected, the data asset is meant to define the shared parameters of a type of boid. We mentioned [earlier](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Basic-concepts) that boids movement start with alignment, cohesion and separation and the data asset is where we can configure these properties' relative importance. You will spend a fair amount of time tweaking the strength of these forces but the boid config data asset also holds other important properties: 
+In MegaBoids, the core configuration of your entities takes place in a [Data Asset](https://dev.epicgames.com/documentation/en-us/unreal-engine/data-assets-in-unreal-engine), the 'Boid configuration data asset'. As expected, the data asset is meant to define the shared parameters of a type of boid. We mentioned [earlier](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Basic-concepts) that boids movement start with alignment, cohesion and separation and the data asset is where we can configure these properties' relative importance. You will spend a fair amount of time tweaking the strength of these forces but the boid config data asset also holds other important properties: 
 
 <a name="ConfigDataAsset"></a>
 ************************
@@ -71,19 +71,21 @@ To configure your boid representation, use the 'Representation infos' field in t
 MegaBoids also offers mix-and-matching different boid configurations within the spawner. You can learn more on this feature in the [Groups and spawners](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners) page.
 
 ## Per-instance custom data
-Within a representation mesh settings, one particular field is very useful for a plethora of features and adding variety. As mentioned in the previous section, you can specify what struct to hold your per-instance custom data. This is a [feature of instanced static meshes](https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine#customdata) is used to add variety to your instances. Common use-cases include adding variations like changing color or size but more advanced scenarios can also be achieved, like vertex and shader animation.
+Within a representation mesh settings, one particular field is very useful for a plethora of features and adding natural variation to entities. As mentioned in the previous section, you can specify what struct to hold your per-instance custom data. This [feature of instanced static meshes](https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine#customdata) is used to add variety to your instances. Common use-cases include adding variations like changing color or size but more advanced scenarios can also be achieved, like vertex or shader animation.
 
-Per-instance custom data takes the form of an array of 32-bit floats that is passed to the shader. We will not go into details on how to use custom data but MegaBoids will attach the provided struct to each entity. This data will get sent to the GPU on your behalf but, because it requires work to push the updated custom data to the GPU, it is not updated automatically. If you require updating it every frame, you can use the 'Constant material update' flag and MegaBoids will do the heavy lifting for you.
+Per-instance custom data takes the form of an array of 32-bit floats that is passed to the shader. We will not go into details on how to use custom data but MegaBoids will attach the provided struct to each entity. This data will get sent to the GPU on your behalf but, because it requires work to push the updated custom data to the GPU, it is not updated automatically. If you require updating it every frame, you can use the 'Constant material update' flag and MegaBoids will do the heavy lifting for you. Otherwise, you need to flag your entity for update using a [MassEntity command](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine). More details in the [technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
 
 Initializing your custom data should be done in an [initializer](#Initialization).
 
 ## Animation
+As mentioned previously, you can use per-instance custom data to animate your boids on the GPU, at the shader level. It is way beyond the scope of MegaBoids to offer a full fledged shader-based animation system. We would definitely like to offer such a solution in the future but haven't got to it yet. However, we demonstrate how it can be achieved in the demo to help get you started. You can see the bouncy balls and the fish (in the benchmarks) being animated with a simple shader as well as the butterflies implementing texture based vertex animation.
+
 > [!IMPORTANT]
 > [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
-
-
-By doing so, you can have access to this custom data from within your driving or movement subprocessors, or any other [MassEntity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) to update it. 
+Because accessing data in MassEntity requires writing C++, we consider this a more advanced and technical operation. Suffice to say that you can access your per-instance custom data to update it from within a driving or movement subprocessors, or any other [MassEntity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine). More details available in the [technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
 
 # Initialization
+
+
 > [!IMPORTANT]
 > [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
