@@ -83,9 +83,16 @@ Per-instance custom data takes the form of an array of 32-bit floats that is pas
 
 Initializing your custom data should be done in an [initializer](#Initialization).
 
-## Animation
+### Animation
 As mentioned previously, you can use per-instance custom data to animate your boids on the GPU, at the shader level. It is way beyond the scope of MegaBoids to offer a full fledged shader-based animation system. We would definitely like to offer such a solution in the future but haven't got to it yet. However, we demonstrate how it can be achieved in the demo to help get you started. You can see the bouncy balls and the fish (in the benchmarks) being animated with a simple shader as well as the butterflies implementing texture based vertex animation.
 
 > [!IMPORTANT]
 > [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
 Because accessing data in MassEntity requires writing C++, we consider this a more advanced and technical operation. Suffice to say that you can access your per-instance custom data to update it from within a driving or movement subprocessors, or any other [MassEntity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine). More details available in the [technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
+
+## Alternative representations
+### Actors
+MassEntity is a framework that aims to move away from the actor-component model in order to achieve better performance. With that in mind, MegaBoids offers a representation solution based on instanced static meshes. We built this plugin with ambient AI in mind where static meshes are often prefereable while ensuring it is not limited to this particular use-case. Because MassEntity offers a solution to attach actors to entities, we made sure to support this feature as well. To do so, you will have to use the 'Extra traits' field in your boid configuration. It is a bit more involved than setting up the static mesh so we [dedicated a page](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/MegaBoids-and-actors) on how to achieve this.
+
+### Ghost boids
+Most of the time you will want your boids rendered of course. However, it is absolutely valid to have "ghost" boids in some situations. Ghost boids are simply boids without a visual representation. Leave the representation infos empty or without a mesh and the boids will be simulated but not rendered. You can use such boids to drive boids of another configuration. For instance, you could use the 'Follow the leader' driving subprocessor with ghost leaders and your "real" boids as followers, producing a coherent complex group behaviour that would be harder to achieve otherwise.
