@@ -84,6 +84,6 @@ Initializing your custom data should be done in an [initializer](#Initialization
 
 By doing so, you can have access to this custom data from within your driving or movement subprocessors, or any other [MassEntity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine) to update it. 
 
-#Initialization
+# Initialization
 > [!IMPORTANT]
 > [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
