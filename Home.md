@@ -27,5 +27,6 @@ Currently planned features for official release:
 * Optimize the HISM renderer
 * Throttling/Time slicing to reduce computations per frame
 * Debug hook to ease debugging of custom subprocessors
-* We would also like to add Blueprint support in editor but this is a challenging task because MassEntity is not built for Blueprint support since it is strongly C++ type based. We will see how the API evolves but hopefully we can get that working in the future.
 
+Wishlist:
+* [Blueprint support](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
