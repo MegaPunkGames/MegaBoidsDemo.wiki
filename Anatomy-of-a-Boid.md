@@ -21,14 +21,16 @@ In MegaBoids, the core configuration of your entities takes place in a [Data Ass
 | Separation distance factor | Distance factor at which a boid will see his neighbors in order to separate from them. This factor is a multiplier on the size of the boid so the distance the boid will separate is Size * factor. This value is independent from the 'View distance factor' so separation can apply at a different distance. However, the 'View angle' applies for separation. |
 | Avoidance distance factor | Distance factor at which a boid will see the obstacles around him and start avoiding them. This factor is a multiplier on the size of the boid so the distance the boid will separate is Size * factor.  This value is independent from the 'View distance factor' meaning you can see the environment independently from seeing your neighbors for steering. 'View angle' is not used for obstacle avoidance, only distance is considered. |
 | Movement config | Movement model to use for the boid. More details [below](#the-movement-model). |
-| Driving subrocessors | Basic driving subprocessors. These subprocessors define the "rest" movement of the boid, independent of its neighbors and the environment. |
+| Driving subrocessors | Basic driving subprocessors. These subprocessors define the "rest" or idle movement of the boid, independently from the environment in which it lives. |
 | Extra traits | Extra traits to assign to the boids when spawning it. These are regular [Mass Entity Traits](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine), typically used in a Mass Spawner. You can use these to inject other custom behaviors in the regular Mass Entity way. More details in the [Technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) |
 
 # Initialization
-
+Initializing your boids is an important step to ensure they are in an adequate state when spawned. Most of the time, this would be environment dependent so best done in the [spawner](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners). However, you might have some default initialization to do, for instance, for the [per-instance custom data](#per-instance-custom-data). You can add these initializers to your boid configuration.
 
 > [!IMPORTANT]
 > [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
+>
+> Most initializers are very specific and rely on C++ data types. Therefore, it is very likely you will need custom initializers for your project. These are written in C++ because of limited Blueprint support in Mass Entity. We encourage you to head to the [technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) for more information.
 
 # Movement
 Moving boids is all about summing up forces and then interpreting those forces in a coherent way in the [movement model](#Movement-model). MegaBoids splits up the forces into three categories: steering, avoidance and driving forces.
@@ -88,7 +90,8 @@ As mentioned previously, you can use per-instance custom data to animate your bo
 
 > [!IMPORTANT]
 > [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
-Because accessing data in Mass Entity requires writing C++, we consider this a more advanced and technical operation. Suffice to say that you can access your per-instance custom data to update it from within a driving or movement subprocessors, or any other [Mass Entity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine). More details available in the [technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
+> 
+> Because accessing data in Mass Entity requires writing C++, we consider this a more advanced and technical operation. Suffice to say that you can access your per-instance custom data to update it from within a driving or movement subprocessors, or any other [Mass Entity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine). More details available in the [technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
 
 ## Alternative representations
 ### Actors
