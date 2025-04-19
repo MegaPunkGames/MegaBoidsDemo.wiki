@@ -5,6 +5,7 @@
     - [Driving Subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-Subprocessors)
     - [Movement Models](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Movement-Models)
     - [Groups and Spawners](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Groups-and-spawners)
+    - [MegaBoids and Actors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/MegaBoids-and-Actors)
   - [Technical Reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference)
     - [Plugin Architecture](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Plugin-architecture)
     - [Subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Subprocessors)
