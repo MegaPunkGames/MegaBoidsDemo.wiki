@@ -8,6 +8,6 @@
     - [MegaBoids and Actors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/MegaBoids-and-Actors)
   - [Technical Reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference)
     - [Plugin Architecture](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Plugin-architecture)
-    - [Subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Subprocessors)
     - [Boid Lifetime](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Boid-lifetime)
+    - [Subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Subprocessors)
 * [About Us](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/About-MegaPunk-Games)
