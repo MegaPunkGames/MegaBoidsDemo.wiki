@@ -24,6 +24,12 @@ In MegaBoids, the core configuration of your entities takes place in a [Data Ass
 | Driving subrocessors | Basic driving subprocessors. These subprocessors define the "rest" movement of the boid, independent of its neighbors and the environment. |
 | Extra traits | Extra traits to assign to the boids when spawning it. These are regular [Mass Entity Traits](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine), typically used in a Mass Spawner. You can use these to inject other custom behaviors in the regular Mass Entity way. More details in the [Technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) |
 
+# Initialization
+
+
+> [!IMPORTANT]
+> [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
+
 # Movement
 Moving boids is all about summing up forces and then interpreting those forces in a coherent way in the [movement model](#Movement-model). MegaBoids splits up the forces into three categories: steering, avoidance and driving forces.
 
@@ -83,9 +89,3 @@ As mentioned previously, you can use per-instance custom data to animate your bo
 > [!IMPORTANT]
 > [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
 Because accessing data in MassEntity requires writing C++, we consider this a more advanced and technical operation. Suffice to say that you can access your per-instance custom data to update it from within a driving or movement subprocessors, or any other [MassEntity processor](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine). More details available in the [technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
-
-# Initialization
-
-
-> [!IMPORTANT]
-> [Requires C++](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
