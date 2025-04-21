@@ -1,7 +1,7 @@
 # Spawners
 In the previous pages, we explained the different elements that come together to create movement in a boid. Multiple times, we mentionned thae fact that some boid properties does not belong in the [boid configuration data asset](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid). Most of the time it is because he boid needs some reference to a level actor or we want them to have environment specific behavior. To do so, we can specialize our boid configuration from inside the level, through it's spawner.
 
-MegaBoids spawners are an actor class that you must place in your level in order to spawn a [group of boids](#Groups). When we spawn a batch of boids, we are actually spawning a group. Boid groups share a set of properties for the duration of their lifetime. It includes their bounding box, an optional space partition and specialized driving subprocessors among others. The whole set of properties is listed below:
+MegaBoids spawners are an actor class that you must place in your level in order to spawn a [group of boids](#Groups). When we spawn a batch of boids, we are actually spawning a group. Boid within a group share a set of properties for the duration of their lifetime. It includes their bounding box, an optional space partition and specialized driving subprocessors among others. The whole set of properties is listed below:
 
 ************************
 *
