@@ -22,10 +22,10 @@ MegaBoids spawners are an actor class that you must place in your level in order
 | Max boids per grid cell | If using a space partition, the maximum number of boids tracked in a cell. |
 
 # Groups
-The first thing to know about groups is that they are all **independent from each other** even if originating from the same spawner. Every time you spawn a group, it will live in it's own bubble without knowledge and communication with other groups. This is a conscious decision we made that allows us to achieve better multi-threading performance since we can process groups in parallel tasks. Groups also share common data like obstacles and having this data confined to the boids who use it also reduces the required processing.
+The first thing to know about groups is that they are all **independent from each other** even if originating from the same spawner. Every time you spawn a group, it will live in it's own bubble without knowledge and communication with other groups. This is a conscious decision we made that allows us to achieve better multi-threading performance since we can process groups in parallel tasks. Groups also share common data like obstacles and having this data confined only to the boids who use it also reduces the required processing.
 
-## Composition
-
+# Group Composition
+At this point, you possibly think that the spawner takes a boid configuration and spawns a batch using that template, straps a few extras on and we're good. Although not far from the truth, the spawner has an extra trick up its sleeve. It can group boids of different configurations or subgroups of the same. This opens up so many possibilities for complex behaviors, some of which we already touched on in the [anatomy page](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid).
 
 # Space partition
 Space partitioning is a technique commonly used in video games to improve performance. Many operations in a game AI require to search the surroundings to find entities near you. Boids do this extensively when searching for their neighbors in order to compute [steering forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid#Steering). When we deal with thousands of entities, it means each boid needs to compute the distance with every other boid in the group, making for millions of operations. Partitioning the 3D space in cells allows us to only consider the boids near our position and therefore making it manageable.
