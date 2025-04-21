@@ -19,6 +19,9 @@ Once you have defined an acceptable basic movement for your entities, you might 
 Note that we take no precautionary measure to ensure you only use environment-bound in the spawner and vice versa. The reason is that you might want some basic driving forces to only apply in a specific scenario, but also because we trust you to be intelligent and not add a subprocessor requiring a reference you cannot set inside your data asset. We might change that in the future for clarity.
 
 # Available Subprocessors
+> [!Important]
+> More driving subprocessors and triggers will be developed while we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
+
 MegaBoids provides a number of driving subprocessors out of the box, see the [list below](#Available-subprocessors). To create your own, see the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference)
 
 | Subprocessor | Details |        |
@@ -30,8 +33,5 @@ MegaBoids provides a number of driving subprocessors out of the box, see the [li
 | Follow path | <p>(Spawner-only) Reach a point moving on a spline.<p>**Properties**<br>_Spline Path_: The spline on which our target lcoaiton will move<br>_Pah Traversal Speed_: Speed at which the point moves on the path.<br>_Boids Force Strength_: Strength of the force to reach the target location. | $\color{red}{Picture}$ |
 | Follow The Leader | <p>(Spawner-only) Splits the group into leaders and followers. Followers will look for neighbors that are tagged as leaders and will follow them. Requires at least 2 boid configurations on the spawner.<p>**Properties (for each boid configuration)**<br>_Is Leader_: Are the boids in this configuration leaders?<br>(Leaders) _Delegate to Subprocessor_: (Optional)The driving subprocessor the leaders will apply on top of their idle behavior.<br>(Follower) _Behaviour_: Boid following behavior. Chase=Aim for the boid location; Intercept=Aim for the predicted boid location.<br>(Follower) _Leader Search Distance Factor_: Multiplier on boid size at which boids will search their surroundings for a leader. Boid 'view angle' is not considered.<br>(Follower) _Max Follow Force Strength_: Max strength of the force. Final force is scaled based on distance to target. | $\color{red}{Picture}$ |
 | Sequence | <p>Linear/Sequential state machine. Goes from state to state applying the provided subprocessors. The boid will switch to the next state when the trigger gets activated. Loops back to first state after completing the last.<p>**Properties**<br>_Start At First_: Start at the first state? Or randomly?<br>_States_: List of states, ordered.<p>For each state:<br>_Driving subprocessors_: Driving forces to apply while in this state.<br>_Trigger_: Trigger that will move the state machine to the next state on activation. | $\color{red}{Picture}$ |
-
-> [!Important]
-> More driving subprocessors will be developed while we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
 
 ## Triggers
