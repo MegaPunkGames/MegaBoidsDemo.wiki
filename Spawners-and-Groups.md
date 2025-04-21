@@ -13,7 +13,7 @@ MegaBoids spawners are an actor class that you will instanciate in your level in
 | :-------- | :---------- |
 | Spawn on BeginPlay | Should it automatically spawn the group on BeginPlay? |
 | Spawn configs | List of boid configurations to spawn within the group. |
-| Initializer subprocessors | List of [initializers](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid#Initializers) used to setup the boids in the spawned groups. |
+| Initializer subprocessors | List of [initializers](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid#Initialization) used to setup the boids in the spawned groups. |
 | Driving subprocessors | List of [driving subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-subprocessors) to specialize the boids in the spawned groups. |
 | Obstacles | List of environment obstacles used for [avoidance](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid#Avoidance). |
 | Use space partitioning | Should the spawned boid groups use a space partition? More details [below](#Space-partition) |
