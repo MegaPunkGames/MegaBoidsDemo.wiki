@@ -36,8 +36,8 @@ MegaBoids provides a number of driving subprocessors out of the box, see the [li
 ## Triggers
 In the above driving subprocessors, many use a trigger to determine applicability or to activate an action. Triggers are a general purpose mechanism which evaluate some state and return an activation boolean (true/false). They can be used for various situations to trigger behaviors in your boids, like changing the state of a driving subprocessor. MegaBoids provides multiple triggers out-of-the-box. To create your own, see the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
 
-| Trigger | Details |
-| :-------- | :---------- |
+| Trigger   | Details     |        |
+| :-------- | :---------- | :----- | 
 | Delayed | Waits for a random amount of time to pass.<p>**Properties**<br>_Min/Max Delay_: Range of time to randomly wait. | $\color{red}{Picture}$ |
 
 > [!Important]
