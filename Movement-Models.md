@@ -2,10 +2,10 @@ The movement model in MegaBoids is the equivalent of the movement or mover compo
 
 | Movement  | Details     |              |
 | :-------- | :---------- | :----------  |
-| Particle Kinetic | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? |
-| Particle Kinematic | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? |
-| Ground | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? |
-| Gliding | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? |
+| Particle Kinetic | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
+| Particle Kinematic | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
+| Ground | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
+| Gliding | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
 
 
 
