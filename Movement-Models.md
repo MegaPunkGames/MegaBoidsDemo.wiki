@@ -1,13 +1,13 @@
 The movement model in MegaBoids is the equivalent of the movement or mover component for Unreal actors. Just like the "regular" movement component, the purpose of the movement model is to act of the boid input to move the entity. Our input consists of our 3 different force vectors (steering, avoidance and driving forces) which can impact our movement in different ways, according to your needs.
 
-| Movement  | Details     |              |
-| :-------- | :---------- | :----------  |
-| Particle Kinetic | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
-| Particle Kinematic | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
-| Ground | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
-| Gliding | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
-
-
-
 > [!Important]
 > More movement models will be developed as we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
+
+| Movement  | Details     |              |
+| :-------- | :---------- | :----------  |
+| Particle Kinematic | Particle kinematic movement is the simplest and most performant movement model. Forces are interpreted as velocity and used directly to move the entity. The boid is considered a particle so it is weightless and all forces are applied at the center. The boid will face the velocity direction. This equates to very sudden, jittery movement making it better for fast moving objects like insects. <p>**Properties**<br>_Orientation 2D_: Should orientation be constrained on the flat XY plane? or 3D? | $\color{red}{Picture}$ |
+| Particle Kinetic | Particle kinetic movement is similar to the kinematic movement in that it applies forces at the entity location, is considered weightless and the entity will face the velocity direction. However, forces are treated as an acceleration force instead of a velocity, making it marginally less performant but smoother.<p>**Properties**<br>_Linear Damping_: Damping applied to the *velocity* to simulate air friction.<br>_Max Velocity_: Maximum velocity the boid can reach.<br>_Orientation 2D_: Should orientation be constrained on the flat XY plane? or 3D? | $\color{red}{Picture}$ |
+| Ground Particle | On ground particle (forces applied at center & weightless) allows movement with collision on the provided ground type. The entity will turn increasingly faster to face the velocity direction until within the configured rotation damping angle. When on the ground, friction is applied to slow down movement.<p>**Properties**<br>_Max Rotation Speed_: Maximum rotation speed the boid can reach.<br>_Rotation Acceleration_: Acceleration in turning speed, in degrees/second.<br>_Rotation Damping_: Damping applied to turning speed when in the damping zone.<br>_Rotation Damping Half Angle_: Angle around the desired facing direction where we stop accelerating and start applying rotation damping to slow down, in degrees.<br>_Ground Friction_: Friction factor to slow down movement when on ground.<br>_Ground Type_: Ground type to use for ground collision. Plane: Static ground at world Z height plane. Landscape: . NavMesh: . Raycast: . | $\color{red}{Picture}$ |
+| Gliding Particle | <p>**Properties**<br>_Start At First_: Start at the first state? Or randomly? | $\color{red}{Picture}$ |
+
+
