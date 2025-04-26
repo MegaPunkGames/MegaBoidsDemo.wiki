@@ -21,7 +21,7 @@ Note that we take no precautionary measure to ensure you only use environment-bo
 MegaBoids provides a number of driving subprocessors out of the box, see the [list below](#Available-subprocessors). To create your own, see the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference)
 
 > [!Important]
-> More driving subprocessors and triggers will be developed while we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
+> More driving subprocessors will be developed as we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
 
 | Subprocessor | Details |        |
 | :----------- | :------ | :----- |
@@ -41,4 +41,4 @@ In the above driving subprocessors, many use a trigger to determine applicabilit
 | Delayed | Waits for a random amount of time to pass.<p>**Properties**<br>_Min/Max Delay_: Range of time to randomly wait. | $\color{red}{Picture}$ |
 
 > [!Important]
-> More triggers will be developed while we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
+> More triggers will be developed as we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
