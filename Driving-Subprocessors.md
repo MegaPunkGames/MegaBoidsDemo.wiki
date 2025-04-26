@@ -3,7 +3,6 @@ Driving subprocessors are aptly named since they are meant to provide driving fo
 
 Contrary to steering forces, there is no restriction on the direction of driving forces. Sometimes, it is current that pushes the fish sideways, other times it's a front wind slowing down a butterfly so we do not want to limit these forces. We also do not want to restrict where you define these forces because some are part of the basic movement of the boid but oftentimes it's environment or use-case specific. Therefore, you can determine driving subprocessors on both the data asset and on the [spawner](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Spawners-and-groups).
 
-
 ## "Idle" Driving Forces
 On the boid [config data asset](#ConfigDataAsset), you will find a list of driving subprocessors. These define the idle, or default, forces to apply to your boid. You will want to avoid subprocessors that require environment data, like a spline to follow or a constant force in a trigger box. Those would belong [in the spawner](#environment-specific-forces), but most entities in a group have some form of basic movement. Butterflies flap their wings aimlessly, bunnies jump at irregular intervals, etc. As a general rule, you do not want to have too much movement in your idle forces because it makes specialization harder. You should also aim to have some level of noise or randomness to make it feel more natural. Be creative, you have the tools within MegaBoids to create complex movement!
 
@@ -19,10 +18,10 @@ Once you have defined an acceptable basic movement for your entities, you might 
 Note that we take no precautionary measure to ensure you only use environment-bound in the spawner and vice versa. The reason is that you might want some basic driving forces to only apply in a specific scenario, but also because we trust you to be intelligent and not add a subprocessor requiring a reference you cannot set inside your data asset. We might change that in the future for clarity.
 
 # Available Subprocessors
+MegaBoids provides a number of driving subprocessors out of the box, see the [list below](#Available-subprocessors). To create your own, see the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference)
+
 > [!Important]
 > More driving subprocessors and triggers will be developed while we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
-
-MegaBoids provides a number of driving subprocessors out of the box, see the [list below](#Available-subprocessors). To create your own, see the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference)
 
 | Subprocessor | Details |        |
 | :----------- | :------ | :----- |
@@ -30,8 +29,16 @@ MegaBoids provides a number of driving subprocessors out of the box, see the [li
 | Impulse | <p>Provides a single frame of randomized force when the selected trigger is activated.<p>**Properties (for each element in list)**<br>_Local Direction_: Direction of the impulse in local space.<br>_Variance (degrees)_: Angle of a cone  in _local direction_ within which the local force will be randomized.<br>_Min/Max impulse strength_: Strength of the impulse. | $\color{red}{Picture}$ |
 | Burst | <p>Static force applied every frame after the trigger is activated, for a random duration.<p>**Properties (for each element in list)**<br>Force_: Force to apply, in boid local space.<br>_Min/Max Duration_: Range for random duration. | $\color{red}{Picture}$ |
 | Forward | <p>Random strength force applied in the boid's forward vector direction.<p>**Properties**<br>_Min/Max Force Strength_: Random range of the force to apply. | $\color{red}{Picture}$ |
-| Follow path | <p>(Spawner-only) Reach a point moving on a spline.<p>**Properties**<br>_Spline Path_: The spline on which our target lcoaiton will move<br>_Pah Traversal Speed_: Speed at which the point moves on the path.<br>_Boids Force Strength_: Strength of the force to reach the target location. | $\color{red}{Picture}$ |
-| Follow The Leader | <p>(Spawner-only) Splits the group into leaders and followers. Followers will look for neighbors that are tagged as leaders and will follow them. Requires at least 2 boid configurations on the spawner.<p>**Properties (for each boid configuration)**<br>_Is Leader_: Are the boids in this configuration leaders?<br>(Leaders) _Delegate to Subprocessor_: (Optional)The driving subprocessor the leaders will apply on top of their idle behavior.<br>(Follower) _Behaviour_: Boid following behavior. Chase=Aim for the boid location; Intercept=Aim for the predicted boid location.<br>(Follower) _Leader Search Distance Factor_: Multiplier on boid size at which boids will search their surroundings for a leader. Boid 'view angle' is not considered.<br>(Follower) _Max Follow Force Strength_: Max strength of the force. Final force is scaled based on distance to target. | $\color{red}{Picture}$ |
+| Follow path | <p>(Spawner) Reach a point moving on a spline.<p>**Properties**<br>_Spline Path_: The spline on which our target location will move<br>_Pah Traversal Speed_: Speed at which the point moves on the path.<br>_Boids Force Strength_: Strength of the force to reach the target location. | $\color{red}{Picture}$ |
+| Follow The Leader | <p>(Spawner) Splits the group into leaders and followers. Followers will look for neighbors that are tagged as leaders and will follow them. Requires at least 2 boid configurations on the spawner.<p>**Properties (for each boid configuration)**<br>_Is Leader_: Are the boids in this configuration leaders?<br>(Leaders) _Delegate to Subprocessor (Optional)_: The driving subprocessor the leaders will apply on top of their idle behavior.<br>(Follower) _Behaviour_: Boid following behavior. Chase=Aim for the boid location; Intercept=Aim for the predicted boid location.<br>(Follower) _Leader Search Distance Factor_: Multiplier on boid size at which boids will search their surroundings for a leader. Boid 'view angle' is not considered.<br>(Follower) _Max Follow Force Strength_: Max strength of the force. Final force is scaled based on distance to target. | $\color{red}{Picture}$ |
 | Sequence | <p>Linear/Sequential state machine. Goes from state to state applying the provided subprocessors. The boid will switch to the next state when the trigger gets activated. Loops back to first state after completing the last.<p>**Properties**<br>_Start At First_: Start at the first state? Or randomly?<br>_States_: List of states, ordered.<p>For each state:<br>_Driving subprocessors_: Driving forces to apply while in this state.<br>_Trigger_: Trigger that will move the state machine to the next state on activation. | $\color{red}{Picture}$ |
 
 ## Triggers
+In the above driving subprocessors, many use a trigger to determine applicability or to activate an action. Triggers are a general purpose mechanism which evaluate some state and return an activation boolean (true/false). They can be used for various situations to trigger behaviors in your boids, like changing the state of a driving subprocessor. MegaBoids provides multiple triggers out-of-the-box. To create your own, see the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
+
+| Trigger | Details |
+| :-------- | :---------- |
+| Delayed | Waits for a random amount of time to pass.<p>**Properties**<br>_Min/Max Delay_: Range of time to randomly wait. | $\color{red}{Picture}$ |
+
+> [!Important]
+> More triggers will be developed while we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
