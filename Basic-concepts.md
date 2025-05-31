@@ -12,11 +12,11 @@ We will go into more details on how to configure a boid in the next section, [An
 
 # Contents
 - [Anatomy of a Boid](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid)
-- [Driving Subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-Subprocessors)
+- [Driving forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-Subprocessors)
+- [Environment forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Envoronment-Subprocessors)
 - [Movement Models](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Movement-Models)
 - [Spawners and Groups](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Spawners-and-groups)
-- [MegaBoids and Actors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/MegaBoids-and-Actors)
-
+- [MegaBoids and Actors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Actor-representation)
 
 ***
 
