@@ -3,11 +3,7 @@ In the previous pages, we explained the different elements that come together to
 
 MegaBoids spawners are an actor class that you must place in your level in order to spawn a [group of boids](#Groups). When we spawn a batch of boids, we are actually spawning a group. Boid within a group share a set of properties for the duration of their lifetime. It includes their bounding box, an optional space partition and specialized driving subprocessors among others. The whole set of properties is listed below:
 
-************************
-*
-* $\color{red}{Screenshot}$ of the spawner properties
-*
-************************
+![image](https://github.com/user-attachments/assets/858ed177-588c-4071-8d67-a83484b47142)
 
 | Parameter | Description |
 | :-------- | :---------- |
@@ -30,11 +26,7 @@ At this point, you possibly think that the spawner takes a boid configuration an
 > [!Note]
 > When compositing boids of vastly different sizes, that larger boids automatically ignore the "considerably" smaller ones. Just like a dragon won't budge for a goblin, your boids will behave organically!
 
-************************
-*
-* $\color{red}{Picture}$ of a complex composition
-*
-************************
+![image](https://github.com/user-attachments/assets/8a310f8e-ccfd-4424-98e4-868e30985405)
 
 # Space partition
 Space partitioning is a technique commonly used in video games to improve performance. Many operations in a game AI require to search the surroundings to find entities near you. Boids do this extensively when searching for their neighbors in order to compute [steering forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid#Steering). When we deal with thousands of entities, it means each boid needs to compute the distance with every other boid in the group, making for millions of operations. Partitioning the 3D space in cells allows us to only consider the boids near our position and therefore making it manageable.
