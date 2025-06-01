@@ -11,6 +11,8 @@ Once you have defined an acceptable basic movement for your entities, you might 
 
 ![image](https://github.com/user-attachments/assets/98db3689-ec45-45ab-87c5-8178cbf4bd61)
 
+Specialized driving forces can be applied to all your spawner configurations or only to some of them. To configure which boids get which subprocessors, you can use the configuration selector that is attached to every specialized driving subprocessor within the spawner.
+
 Note that we take no precautionary measure to ensure you only use specialized subprocessors in the spawner and vice versa. The reason is that you might want some basic driving forces to only apply in a specific level, but also because we trust you to be intelligent and not add a subprocessor requiring a reference you cannot set inside your data asset. We might change that in the future for clarity.
 
 # Available Subprocessors
