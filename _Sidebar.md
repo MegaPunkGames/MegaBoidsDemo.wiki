@@ -3,7 +3,7 @@
   - [Basic Concepts](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Basic-concepts)
     - [Anatomy of a Boid](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid)
     - [Driving Forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-Subprocessors)
-    - [Environment Forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Envoronment-Subprocessors)
+    - [Environment Forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Environment-Subprocessors)
     - [Movement Models](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Movement-Models)
     - [Spawners and Groups](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Spawners-and-groups)
     - [Actor Representation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Actor-representation)
