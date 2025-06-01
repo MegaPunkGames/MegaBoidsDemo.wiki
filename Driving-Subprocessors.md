@@ -42,4 +42,4 @@ In the above driving subprocessors, many use a trigger to determine applicabilit
 
 | Trigger   | Details     |        |
 | :-------- | :---------- | :----- | 
-| Delay | <p>Waits for a random amount of time to pass.<p>**<ins>Properties</ins>**<br>_Min/Max Delay_: Range of time to randomly wait before triggering once. | ![image](https://github.com/user-attachments/assets/6b58dc8e-f75d-4067-800c-af06a5d24ecf) |
+| Delay | <p>Waits for a random amount of time to pass before triggering once.<p>**<ins>Properties</ins>**<br>_Min/Max Delay_: Range of time to randomly wait. | ![image](https://github.com/user-attachments/assets/6b58dc8e-f75d-4067-800c-af06a5d24ecf) |
