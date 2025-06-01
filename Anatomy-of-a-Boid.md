@@ -32,7 +32,7 @@ Initializing your boids is an important step to ensure they are in an adequate s
 > Most initializers are very specific and rely on C++ data types. Therefore, it is very likely you will need custom initializers for your project. These are written in C++ because of limited Blueprint support in Mass Entity. We invite you to head to the [technical documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference) for more information.
 
 # Movement
-Moving boids is all about summing up forces and then interpreting those forces in a coherent way in the [movement model](#Movement-model). MegaBoids splits up the forces into three categories: steering, propulsion and environmental forces.
+Moving boids is all about summing up forces and then interpreting those forces in a coherent way in the [movement model](#the-movement-model). MegaBoids splits up the forces into three categories: steering, propulsion and environmental forces.
 
 ## Movement components
 ### Steering
@@ -47,7 +47,7 @@ Boids generally need to be aware of their environment to avoid penetrating it. T
 On top of the basic steering forces and avoidance, to give boids intention, you can also provide steering forces through the driving subprocessors. For instance, if you setup your boid group with leaders and followers, the latter will need to steer towards the leader they are following. The driving subprocessors can provide this information and it will be added to the steering force passed to the movement model.
 
 ### Propulsion
-Since the steering forces will only point in the YZ plane to steer the boid without moving it forward, we have a second component to handle propulsion. Contrary to steering forces, propulsion forces are not constrained to the YZ plane. Propulsion forces are provided by the [driving subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-Subprocessors). You can therefore use driving subprocessors to add forces in any direction and their interpretation is left to the [movement model](#Movement-model).
+Since the steering forces will only point in the YZ plane to steer the boid without moving it forward, we have a second component to handle propulsion. Contrary to steering forces, propulsion forces are not constrained to the YZ plane. Propulsion forces are provided by the [driving subprocessors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-Subprocessors). You can therefore use driving subprocessors to add forces in any direction and their interpretation is left to the [movement model](#the-movement-model).
 
 Propulsion forces are provided by driving subprocessors and because propulsion forces come from different sources, you can define them in two different locations: in the data asset and in the [spawner](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Spawners-and-groups). Those in the data asset are considered the "idle" or default movement and are independent of environment. Those in the spawner are meant to give environment or scenario specific forces, they are considered as specialized movement forces.
 
