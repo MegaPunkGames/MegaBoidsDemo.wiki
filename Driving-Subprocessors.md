@@ -9,7 +9,7 @@ On the boid [config data asset](https://github.com/MegaPunkGames/MegaBoidsDemo/w
 ## Specialized Driving Forces
 Once you have defined an acceptable basic movement for your entities, you might also need to give them environmental context. Doing so requires references to actors or components in your level. Therefore, it needs to be setup in the level too and the proper location turns out to be the MegaBoids [spawner actor](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Spawners-and-groups).
 
-![image](https://github.com/user-attachments/assets/edcb6c4a-540d-466f-9b5a-c7f2ee4e9876)
+![image](https://github.com/user-attachments/assets/98db3689-ec45-45ab-87c5-8178cbf4bd61)
 
 Note that we take no precautionary measure to ensure you only use specialized subprocessors in the spawner and vice versa. The reason is that you might want some basic driving forces to only apply in a specific level, but also because we trust you to be intelligent and not add a subprocessor requiring a reference you cannot set inside your data asset. We might change that in the future for clarity.
 
