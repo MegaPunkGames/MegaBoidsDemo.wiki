@@ -66,8 +66,7 @@ Games wouldn't be much without graphics and the same applies to your finely tune
 
 To configure your boid representation, use the 'Representation infos' field in the config asset. The MegaBoids system supports having different representations for a single boid configuration. Each representation has an associated proportion, or weight, to control the relative proportion of each one spawning. On top of that, each representation can have up to 4 meshes to do a simple composition. Although it is available and sometimes useful, it is much better to use a single merged mesh to improve performance. You also need to keep in mind that the boids keep the same estimated boid size so their representation meshes should respect it. Nevertheless, each representation mesh has the following properties:
 
-*****
-![image](https://github.com/user-attachments/assets/ded66322-506a-4e76-a4ed-44c0134b7eae)
+![image](https://github.com/user-attachments/assets/64474e40-9538-4c17-b019-540ac28de360)
 
 | Parameter | Description |
 | :-------- | :---------- |
@@ -76,6 +75,7 @@ To configure your boid representation, use the 'Representation infos' field in t
 | Material custom data type | Struct type of your per-instance custom data. See [below](#per-instance-custom-data) for details. |
 | Constant material update | Does your per-instance custom data need to be updated at every frame? This is mostly used for [animation](#animation). |
 | Cast shadows | Does the boid cast shadows? |
+| Transform double buffer | Should the boid be rendered with double buffered transform? This can reduce motion trails at the expense of performance. |
 | Use transform offset | Do you want to offset the 'Mesh' from it's pivot? This exposes a transform that will be applied to your boid representation. Note that this implies extra computations and it is therefore recommended that you apply your transform directly to your mesh instead. |
 | Transform offset | If 'Use transform offset' is enabled, apply this transform to your boids representation. |
 
