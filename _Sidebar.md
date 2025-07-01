@@ -1,5 +1,6 @@
 * [Home](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki)
 * [Documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Documentation)
+  - [Quick Start](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Quick-start)
   - [Basic Concepts](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Basic-concepts)
     - [Anatomy of a Boid](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid)
     - [Driving Forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-Subprocessors)
