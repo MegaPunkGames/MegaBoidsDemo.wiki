@@ -7,4 +7,4 @@ The environment around us affects us in many different ways. Considering these f
 
 | Subprocessor  | Details     |              |
 | :------------ | :---------- | :----------  |
-| Constant | <p>Constant force applied to the boids at all times.<p>**<ins>Properties</ins>**<br>_Forces_: List of world space forces to apply. | ![image](https://github.com/user-attachments/assets/c228100f-deb8-48a0-a4fa-7a02e7429a18) |
+| Constant | <p>Constant force applied to the boids at all times.<p>**<ins>Properties</ins>**<br>_Forces_: List of world space forces to apply. | [![image](https://github.com/user-attachments/assets/c228100f-deb8-48a0-a4fa-7a02e7429a18)](https://github.com/user-attachments/assets/c228100f-deb8-48a0-a4fa-7a02e7429a18) |
