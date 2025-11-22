@@ -2,4 +2,4 @@
 
 <sub>We are available to answer your questions and offer consulting services. <a href="mailto:contact@megapunkgames.com?subject=MegaBoids">Reach out</a> and we will gladly help.</sub>
 
-<sub>Documentation and demo last updated for version 0.1.2</sub>
+<sub>Documentation and demo last updated for version 0.3.0</sub>
