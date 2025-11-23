@@ -1,4 +1,4 @@
-* [Home](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki)
+* [Home](Home)
 * [Documentation](Documentation)
   - [Quick Start](Quick-start)
   - [Basic Concepts](Basic-concepts)
