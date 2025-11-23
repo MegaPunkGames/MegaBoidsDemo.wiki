@@ -31,4 +31,4 @@ Currently planned features for official release:
 * Debug hook to ease debugging of custom subprocessors
 
 Wishlist:
-* [Blueprint support](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Blueprint-support)
+* [Blueprint support](Blueprint-support)
