@@ -7,7 +7,6 @@
     - [Environment Forces](Environment-Subprocessors)
     - [Movement Models](Movement-Models)
     - [Spawners and Groups](Spawners-and-groups)
-    - [Actor Representation](Actor-representation)
   - [Technical Reference](Technical-reference)
     - [Plugin Architecture](Plugin-architecture)
     - [Boid Lifetime](Boid-lifetime)
