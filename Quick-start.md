@@ -5,10 +5,10 @@
 - Compile and enjoy!
 
 # First steps
-- Create a [boid config](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid) data asset
+- Create a [boid config](Anatomy-of-a-boid) data asset
 - Configure your boid template data asset
-- Add a [MegaBoids Spawner](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Spawners-and-groups) actor to your level
+- Add a [MegaBoids Spawner](Spawners-and-groups) actor to your level
 - Customize the spawner
 - Press Play
 
-See the [full documentation](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Documentation) for more information.
+See the [full documentation](Documentation) for more information.
