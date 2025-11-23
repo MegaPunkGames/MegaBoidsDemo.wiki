@@ -2,17 +2,17 @@ First developed by Craig Reynolds in 1986, boids<sup>[1](#Ref1)</sup> (short for
 
 The basic elements of boid movement is composed of three parts: alignment, cohesion and separation. In our implementation, the three elements as well as an avoidance force (to navigate around environment obstacles) add up based on the boid configuration and result in a vector force that takes care of steering (left-right & up-down). To give purpose to the boid entities, we also compute a driving force which handles propulsion ("forward" movement). Finally, environment forces are external forces that act on the boid. Steering, environment and driving forces are then aggregated in a cohesive manner within a movement model that updates the location and orientation of the entity.
 
-We will go into more details on how to configure a boid in the next section, [Anatomy of a boid](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid). For implementation details and to learn how to extend the plugin for your own needs, head to the [technical reference](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Technical-reference).
+We will go into more details on how to configure a boid in the next section, [Anatomy of a boid](Anatomy-of-a-boid). For implementation details and to learn how to extend the plugin for your own needs, head to the [technical reference](Technical-reference).
 
 ![image](https://github.com/user-attachments/assets/46c55e32-fe70-4961-9014-18c18f580723)
 
 # Contents
-- [Anatomy of a Boid](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Anatomy-of-a-boid)
-- [Driving forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Driving-Subprocessors)
-- [Environment forces](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Envoronment-Subprocessors)
-- [Movement Models](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Movement-Models)
-- [Spawners and Groups](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Spawners-and-groups)
-- [MegaBoids and Actors](https://github.com/MegaPunkGames/MegaBoidsDemo/wiki/Actor-representation)
+- [Anatomy of a Boid](Anatomy-of-a-boid)
+- [Driving forces](Driving-Subprocessors)
+- [Environment forces](Envoronment-Subprocessors)
+- [Movement Models](Movement-Models)
+- [Spawners and Groups](Spawners-and-groups)
+- [MegaBoids and Actors](Actor-representation)
 
 ***
 
