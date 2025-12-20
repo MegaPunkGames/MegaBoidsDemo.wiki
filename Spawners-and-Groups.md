@@ -40,6 +40,7 @@ The space partition currently comes in two flavors: a dense cell grid and an spa
 
 When used with multiple boid configurations in a group, each configuration/subgroup will have it's own space partition within an aggregate group partition but will execute it's neighbor search among all partitions available for the group as long as the boid size is relevant (Steering, for instance, ignores "significantly" smaller boids).
 
+## Space partition settings chain
 Because different boids and environments have different requirements, we introduced a chain of space partition settings to make configuring your space partitions versatile, fast and easy. The chain of settings goes like this:
 1. In the Project Settings page, under MegaBoids, you will find the default project space partition. If no other override is set further down the chain, this is the value that will be used.
 1. After the project default, you can set a default per boid configuration in the [boid config data asset](Anatomy-of-a-boid). All boids spawned with the configuration will use the specified space partition if overridden at this level.
