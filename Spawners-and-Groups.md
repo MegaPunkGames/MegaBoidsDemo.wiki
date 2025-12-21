@@ -36,11 +36,14 @@ The cell grid is a good optimization, but can only help so much when all entitie
 The space partition currently comes in two flavors: a dense cell grid and an spatial hash grid.
 1. Dense cell grid: The dense cell grid allocates memory space for all possible entities within the space partition at spawn. This implementation makes it use a fair bit of memory but is also the most efficient for traversal since it can go through neighbor cells linearly with high memory locality. It is appropriate for groups that occupy most of the spawner's area most of the time.
 1. Spatial hash grid: The spatial hash grid uses a pool of dynamically allocated cells to reduce memory usage. However, there is a performance penalty to finding cells when doing a neighbor search since we need to compute each cell's "hash" value and find it using a binary search within the allocated cells. Nevertheless, it is the right option when dealing with large areas to reduce memory usage.
-
-> [!Note]
-> The spatial hash grid space partition does not yet use LitMAX/BigMIN algorithm for neighbor range search queries. Instead, it will traverse the relevant range of cell hashes (Morton/Z-Index values) linearly. When dealing with large areas with a lot of sparse entities, this might result in a reduction in performance. This optimization will be implemented shortly and offered as a setting on the space partition.
+1. You can also forego space partition if required although the use-cases for such a setup are limited to groups with very few individuals as the performance for just a few hundred boids is abysmal without a space partition.
 
 When used with multiple boid configurations in a group, each configuration/subgroup will have it's own space partition within an aggregate group partition but will execute it's neighbor search among all partitions available for the group as long as the boid size is relevant (Steering, for instance, ignores "significantly" smaller boids).
 
-> [!Note]
-> It is currently impossible to change the type of space partition per group within a spawner, they share the same properties. This feature is technically supported but needs editor work. It will be available shortly.
+## Space partition settings chain
+Because different boids and environments have different requirements, we introduced a chain of space partition settings to make configuring your space partitions versatile, fast and easy. The chain of settings goes like this:
+1. In the Project Settings page, under MegaBoids, you will find the default project space partition. If no other override is set further down the chain, this is the value that will be used.
+1. After the project default, you can set a default per boid configuration in the [boid config data asset](Anatomy-of-a-boid). All boids spawned with the configuration will use the specified space partition if overridden at this level.
+1. Next, you can also override the partition settings at the spawner level. Here, you can override the space partition for all configurations in the spawner with a single settings, overriding both the project and configuration settings. This is useful to optimize the space partition for the environment in which it spawns.
+1. Finally, still on the spawner, you can 
+2. set the space partition settings for each spawn configuration independently, similarly to the applicability of the [driving subprocessors](Driving-subprocessors) in the spawner. This is the ultimate level of specialization. Overriding the space partition at this level ignores all previous settings.
