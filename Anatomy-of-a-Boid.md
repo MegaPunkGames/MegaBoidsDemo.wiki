@@ -1,8 +1,29 @@
+<!--TOC-->
+> # Contents:
+> 1. [Boid configuration](#boid-configuration)
+> 1. [Initialization](#initialization)
+> 1. [Movement](#movement)
+>     1. [Movement components](#movement-components)
+>     1. [Steering](#steering)
+>         1. [Avoidance](#avoidance)
+>     1. [Driving subprocessors](#driving-subprocessors)
+>         1. [Propulsion](#propulsion)
+>     1. [Environmental](#environmental)
+>   1. [The Movement Model](#the-movement-model)
+> 1. [Representation](#representation)
+>    1. [HISM Representation](#hism-representation)
+>       1. [Per-instance custom data](#per-instance-custom-data)
+>       1. [Animation](#animation)
+>   1. [Actors (Mass Visualization)](#actors-mass-visualization)
+>   1. [Ghost boids](#ghost-boids)
+<!--/TOC-->
+
+
 # Boid configuration
 In MegaBoids, the core configuration of your entities takes place in a [Data Asset](https://dev.epicgames.com/documentation/en-us/unreal-engine/data-assets-in-unreal-engine), the 'Boid configuration data asset'. As expected, the data asset is meant to define the shared parameters of a type of boid. We mentioned [earlier](Basic-concepts) that boids movement starts with alignment, cohesion and separation and the data asset is where we can configure these properties' relative importance. You will spend a fair amount of time tweaking the strength of these forces but the boid config data asset also holds other important properties:
 
 <a name="ConfigDataAsset"></a>
-![image](https://github.com/user-attachments/assets/02a48041-1d3c-477f-b48d-343dba4214d5)
+![Data Asset Preview](resources/DataAssetPreview.png)
 
 | Parameter | Description |
 | :-------- | :---------- |
@@ -18,6 +39,9 @@ In MegaBoids, the core configuration of your entities takes place in a [Data Ass
 | Movement config | Movement model to use for the boid. More details [below](#the-movement-model). |
 | Driving subprocessors | Basic driving subprocessors. These subprocessors define the "rest" or idle movement of the boid, independently from the environment in which it lives. |
 | Representation infos | If you are rendering your boids as static meshes, this is where you would configure them. More details [below](#Representation). |
+| Override Project Default Space Partition | Should the boids spawned with this configuration use different space partition settings from the project default? This can be overriden at the [spawner](Spawners-and-Groups) level too. |
+| Space Partition | When overriding the project settings, use these space partition settings instead. See [space parition settings](Spawners-and-Groups#Space-Partition-Settings) for details. |
+| Update Mass Transform | Should we also add/update the 'regular' Mass Transform for this boid? This might be required for interacting with other Mass systems and is automatic for Mass Representation. |
 | Extra traits | Extra traits to assign to the boids when spawning it. These are regular [Mass Entity Traits](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-entity-in-unreal-engine), typically used in a Mass Spawner. You can use these to inject other custom behaviors the regular Mass Entity way. More details in the [Technical documentation](Technical-reference) |
 
 # Initialization
@@ -69,7 +93,7 @@ To configure your boid representation, use the 'Representation infos' field in t
 ## HISM Representation
 HISMs provide instanced rendering of static meshes with LOD support, giving you low GPU usage so you can have all the entities you require on screen. On top of that, each representation can have up to 4 meshes to do a simple composition. Although it is available and sometimes useful, *it is much better to use a single merged mesh to improve performance*. You also need to keep in mind that the boids keep the same estimated boid size so their representation meshes should respect it. Nevertheless, each representation mesh has the following properties:
 
-![image](https://github.com/user-attachments/assets/64474e40-9538-4c17-b019-540ac28de360)
+![HISM Details](resources/HISMDetails.png)
 
 | Parameter | Description |
 | :-------- | :---------- |
@@ -103,7 +127,7 @@ As mentioned previously, you can use per-instance custom data to animate your bo
 Mass Entity is a framework that aims to move away from the actor-component model in order to achieve better performance. With that in mind, MegaBoids offers a representation solution based on instanced static meshes. We built this plugin with ambient AI in mind (where static meshes are often preferable) while ensuring it is not limited to this particular use-case. Because Mass Entity offers a solution to attach actors to entities, we made sure to support this feature as well. To do so, you will have to select the MassRepresentation type of representation and configure them according to your needs. In the configuration for MassRepresentation you will find fields for 3 LODs: high resolution, low resolution and static mesh. You can also configure the LOD distances as well as what type of representation is used for each LOD level. Make sure to check out this demo to see how to configure your boids for an actor based representation.
 
 > [!NOTE]
-> MassEntity in Unreal Engine 5.1 has it's share of issues and was far from an easy to use product. You will need to activate some processors manually in the Mass project settings in order for the actor representation to work properly with LODs. Check out the DefaultMass.ini file in the demo.
+> Mass Entity in Unreal Engine 5.1 has it's share of issues and was far from an easy to use product. You will need to activate some processors manually in the Mass project settings in order for the actor representation to work properly with LODs. Check out the DefaultMass.ini file in the demo.
 
 ## Ghost boids
 Most of the time you will want your boids rendered of course. However, it is absolutely valid to have "ghost" boids in some situations. Ghost boids are simply boids without a visual representation. Leave the representation infos empty and the boids will be simulated but not rendered. You can use such boids to drive [boids of another configuration](Spawners-and-groups#group-composition). For instance, you could use the 'Follow the leader' driving subprocessor with ghost leaders and your "real" boids as followers, producing a coherent complex group behaviour that would be harder to achieve otherwise.

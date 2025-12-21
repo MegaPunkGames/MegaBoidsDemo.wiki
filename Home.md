@@ -29,6 +29,4 @@ Currently planned features for official release:
 * Optimize the HISM renderer
 * Throttling/Time slicing to reduce computations per frame
 * Debug hook to ease debugging of custom subprocessors
-
-Wishlist:
-* [Blueprint support](Blueprint-support)
+* [Improved Blueprint support](Blueprint-support)

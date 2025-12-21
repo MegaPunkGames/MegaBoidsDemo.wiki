@@ -7,6 +7,7 @@
     - [Environment Forces](Environment-Subprocessors)
     - [Movement Models](Movement-Models)
     - [Spawners and Groups](Spawners-and-groups)
+    - [Project Settings](Project-Settings)
   - [Technical Reference](Technical-reference)
     - [Plugin Architecture](Plugin-architecture)
     - [Boid Lifetime](Boid-lifetime)

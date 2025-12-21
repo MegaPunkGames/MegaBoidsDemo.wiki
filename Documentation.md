@@ -8,4 +8,4 @@ MegaBoids is a plugin designed to handle movement of ambient entity groups. Even
 - [Driving Subprocessors](Driving-Subprocessors)
 - [Movement Models](Movement-Models)
 - [Spawners and Groups](Spawners-and-groups)
-- [MegaBoids and Actors](MegaBoids-and-Actors)
+- [Project Settings](Project-Settings)
