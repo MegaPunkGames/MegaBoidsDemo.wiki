@@ -1,5 +1,9 @@
-![Banner](https://github.com/user-attachments/assets/a9d813c4-4e3b-4de1-b5b0-7b0467d89912)
+![Banner](resources/Banner.png)
 
+<!--TOC-->
+- [About Us](#about-us)
+- [Consulting and help](#consulting-and-help)
+<!--/TOC-->
 
 # About Us
 MegaPunk Games is a small Canadian video game solutions and consulting company founded by 20+ years industry veterans with experience in AA and AAA gaming. MegaPunk builds on the knowledge gathered from working at studios like Ubisoft, Krafton, Microsoft and other smaller ones in order to provide industry leading software focused on the latest technology. Our expertise spans diverse disciplines including gameplay, VR, AI, physics, system/engine programming and optimization. Strong from its experience, MegaPunk aims at providing performant and configurable, yet easy to use, software for Unreal Engine and Unity.
