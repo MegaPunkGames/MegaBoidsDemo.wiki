@@ -59,7 +59,7 @@ In the above driving subprocessors, many use a trigger to determine applicabilit
 		<tr>
 			<td style="text-align:left">Delay</td>
 			<td style="text-align:left"><p>Waits for a random amount of time to pass before triggering once.<p><strong><ins>Properties</ins></strong><br><em>Min/Max Delay</em>: Range of time to randomly wait.</td>
-			<td style="text-align:left"><a href="resources/DelayTriggerPreview.png"><img src="resources/DelayTriggerPreview.png" alt="Delay Trigger Preview"></a></td>
+			<td style="text-align:left"><a href="resources/DelayTriggerPreview.png"><img src="resources/DelayTriggerPreview.png" alt="Delay Trigger Preview" width:"150"></a></td>
 		</tr>
 	</tbody>
 </table>
