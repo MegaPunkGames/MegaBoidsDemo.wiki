@@ -47,6 +47,19 @@ In the above driving subprocessors, many use a trigger to determine applicabilit
 > [!Important]
 > More triggers will be developed as we move towards Beta and final release. Feel free to [contact us](mailto:contact@megapunkgames.com) with your requests. This valuable feedback will drive our efforts and is one of the reasons we are releasing in Alpha.
 
-| Trigger   | Details     |        |
-| :-------- | :---------- | :----- | 
-| Delay | <p>Waits for a random amount of time to pass before triggering once.<p>**<ins>Properties</ins>**<br>_Min/Max Delay_: Range of time to randomly wait. |  [<img src="resources/DelayTriggerPreview.png" alt="Delay Trigger Preview" width="150">](resources/DelayTriggerPreview.png) |
+<table>
+	<thead>
+		<tr>
+			<th style="text-align:left;width:100px">Trigger</th>
+			<th style="text-align:left;width:600px">Details</th>
+			<th style="text-align:left;width:150px"></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="text-align:left">Delay</td>
+			<td style="text-align:left"><p>Waits for a random amount of time to pass before triggering once.<p><strong><ins>Properties</ins></strong><br><em>Min/Max Delay</em>: Range of time to randomly wait.</td>
+			<td style="text-align:left"><a href="resources/DelayTriggerPreview.png"><img src="resources/DelayTriggerPreview.png" alt="Delay Trigger Preview"></a></td>
+		</tr>
+	</tbody>
+</table>
