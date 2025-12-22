@@ -1,15 +1,3 @@
-<style>
-table th:nth-of-type(1) {
-    width: 100px;
-}
-table th:nth-of-type(2) {
-    width: 600px;
-}
-table th:nth-of-type(3) {
-    width: 150px;
-}
-</style>
-
 <!--TOC-->
 > # Contents:
 > 1. [Driving subprocessors](#driving-subprocessors)

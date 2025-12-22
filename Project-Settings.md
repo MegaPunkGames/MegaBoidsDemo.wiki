@@ -1,13 +1,3 @@
-<style>
-table th:nth-of-type(1) {
-    width: 100px;
-}
-table th:nth-of-type(2) {
-    width: 600px;
-}
-</style>
-
-
 # Project Settings
 
 Within the **Project Settings - MegaBoids** page, you will find some project specific settings for the plugin, unsurprisingly. These settings allow basic configuration of the plugin for your game.

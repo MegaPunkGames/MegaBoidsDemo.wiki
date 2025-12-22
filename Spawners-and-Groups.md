@@ -1,12 +1,3 @@
-<style>
-table th:nth-of-type(1) {
-    width: 100px;
-}
-table th:nth-of-type(2) {
-    width: 600px;
-}
-</style>
-
 <!--TOC-->
 > # Contents:
 > 1. [Spawners](#spawners)
